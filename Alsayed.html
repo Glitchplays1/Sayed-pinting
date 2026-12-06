@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Sayed Painting | Professional Painting Services</title>
+<meta name="description" content="Professional residential and commercial painting services in Grande Prairie, Alberta. Contact Al Sayed Painting for a free quote.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #171916;
+  --gold: #c6a66b;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --gray: #777;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:white;
+}
+
+a { text-decoration:none; color:inherit; }
+
+button { font:inherit; cursor:pointer; }
+
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 20px #0000000a;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:800;
+}
+
+.logo span { color:var(--gold); }
+
+nav { display:flex; gap:30px; align-items:center; }
+
+nav a {
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--gold); }
+
+.quote-btn {
+  background:var(--gold);
+  color:#171916;
+  padding:14px 23px;
+  border-radius:3px;
+  font-weight:700;
+  font-size:13px;
+}
+
+.hero {
+  min-height:660px;
+  display:flex;
+  align-items:center;
+  padding:90px 8%;
+  color:white;
+  background:
+  linear-gradient(90deg,#111a17ee 0%,#111a1790 55%,#111a1730 100%),
+  url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85')
+  center/cover;
+}
+
+.hero-content { max-width:690px; }
+
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6vw,75px);
+  line-height:1.12;
+  margin-bottom:25px;
+}
+
+.hero p {
+  color:#e1e1e1;
+  line-height:1.9;
+  max-width:530px;
+  margin-bottom:35px;
+}
+
+.hero-actions { display:flex; gap:15px; flex-wrap:wrap; }
+
+.btn {
+  display:inline-block;
+  padding:16px 26px;
+  font-size:13px;
+  font-weight:800;
+  transition:.3s;
+  border:1px solid var(--gold);
+}
+
+.btn-primary {
+  background:var(--gold);
+  color:#171916;
+}
+
+.btn-outline { color:white; }
+
+.btn:hover {
+  transform:translateY(-4px);
+  background:white;
+  color:#171916;
+}
+
+section { padding:100px 8%; }
+
+.section-heading {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 55px;
+}
+
+.section-heading .eyebrow { margin-bottom:15px; }
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,48px);
+  margin-bottom:17px;
+}
+
+.section-heading p {
+  color:var(--gray);
+  line-height:1.8;
+}
+
+.services { background:var(--cream); }
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.service-card {
+  background:white;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.service-card:hover {
+  transform:translateY(-9px);
+  box-shadow:0 15px 35px #00000012;
+}
+
+.service-card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+
+.service-info { padding:25px; }
+
+.service-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.service-info p {
+  font-size:13px;
+  line-height:1.8;
+  color:var(--gray);
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:70px;
+}
+
+.about img {
+  width:100%;
+  height:480px;
+  object-fit:cover;
+}
+
+.about-text h2 {
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  margin-bottom:20px;
+}
+
+.about-text p {
+  color:var(--gray);
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.check {
+  margin:15px 0;
+  font-weight:600;
+  font-size:14px;
+}
+
+.check span { color:var(--gold); margin-right:10px; }
+
+.gallery { background:var(--dark); color:white; }
+
+.gallery .section-heading p { color:#aaa; }
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.gallery-grid img {
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.gallery-grid img:hover { transform:scale(1.025); }
+
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  text-align:center;
+}
+
+.process-number {
+  font-family:'Playfair Display',serif;
+  font-size:50px;
+  color:var(--gold);
+}
+
+.process-grid h3 { margin:12px 0; }
+
+.process-grid p {
+  color:var(--gray);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.testimonials { background:var(--cream); }
+
+.review-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+}
+
+.review {
+  background:white;
+  padding:35px;
+  border-left:3px solid var(--gold);
+}
+
+.stars { color:var(--gold); letter-spacing:4px; }
+
+.review p {
+  color:#555;
+  line-height:1.9;
+  margin:18px 0;
+}
+
+.review h4 { font-size:14px; }
+
+.contact {
+  background:var(--dark);
+  color:white;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:65px;
+}
+
+.contact h2 {
+  font-family:'Playfair Display',serif;
+  font-size:45px;
+  margin-bottom:20px;
+}
+
+.contact-info p {
+  color:#bbb;
+  line-height:2;
+  margin:15px 0;
+}
+
+.contact-info a { color:var(--gold); }
+
+.contact-form {
+  background:white;
+  color:var(--dark);
+  padding:35px;
+}
+
+.contact-form h3 {
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  margin-bottom:25px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width:100%;
+  padding:15px;
+  border:1px solid #ddd;
+  margin-bottom:14px;
+  font:inherit;
+  background:#fafafa;
+}
+
+.contact-form textarea {
+  height:120px;
+  resize:vertical;
+}
+
+.contact-form button {
+  width:100%;
+  border:0;
+  padding:17px;
+  background:var(--gold);
+  font-weight:800;
+}
+
+footer {
+  background:#10120f;
+  color:#aaa;
+  padding:35px 8%;
+  text-align:center;
+  font-size:13px;
+}
+
+footer span { color:var(--gold); }
+
+@media(max-width:900px) {
+  nav { gap:12px; }
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+  .about { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:600px) {
+  header { height:auto; min-height:75px; padding:17px 5%; flex-wrap:wrap; gap:15px; }
+  nav { width:100%; overflow-x:auto; padding:8px 0; }
+  nav a { white-space:nowrap; font-size:12px; }
+  .quote-btn { padding:11px 14px; }
+  .hero { min-height:570px; padding:65px 6%; }
+  section { padding:70px 6%; }
+  .service-grid,.gallery-grid,.review-grid,.process-grid { grid-template-columns:1fr; }
+  .gallery-grid img { height:250px; }
+  .about-text h2,.contact h2 { font-size:36px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#home">AL SAYED<span>.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="quote-btn" href="#contact">FREE QUOTE</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Grande Prairie, Alberta</div>
+    <h1>A Beautiful Finish. A Better Space.</h1>
+    <p>
+      Transform your home or business with professional
+      painting services. Quality craftsmanship, attention
+      to detail, and results you can be proud of.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">GET A FREE QUOTE</a>
+      <a href="#services" class="btn btn-outline">EXPLORE SERVICES</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-heading">
+    <div class="eyebrow">What We Do</div>
+    <h2>Our Painting Services</h2>
+    <p>Professional painting solutions designed to make
+    every space look its best.</p>
+  </div>
+
+  <div class="service-grid">
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Interior painting">
+      <div class="service-info">
+        <h3>Interior Painting</h3>
+        <p>Refresh your walls, ceilings, bedrooms and living spaces with beautiful finishes.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Exterior house">
+      <div class="service-info">
+        <h3>Exterior Painting</h3>
+        <p>Improve curb appeal with durable exterior painting and professional finishes.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Commercial interior">
+      <div class="service-info">
+        <h3>Commercial Interior</h3>
+        <p>Give your workplace a clean, modern and welcoming appearance.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80" alt="Commercial space">
+      <div class="service-info">
+        <h3>Commercial Exterior</h3>
+        <p>Professional exterior finishes that make your business stand out.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1000&q=85" alt="Professional painting work">
+
+  <div class="about-text">
+    <div class="eyebrow">About Al Sayed</div>
+    <h2>Quality Is In Every Detail.</h2>
+    <p>
+      At Al Sayed Painting, we believe a fresh coat
+      of paint can completely transform a space.
+      We provide residential and commercial painting
+      services in Grande Prairie, Alberta.
+    </p>
+    <p>
+      Our goal is to deliver beautiful results,
+      dependable service and attention to every detail.
+    </p>
+
+    <div class="check"><span>✓</span> Residential painting</div>
+    <div class="check"><span>✓</span> Commercial painting</div>
+    <div class="check"><span>✓</span> Attention to detail</div>
+    <div class="check"><span>✓</span> Customer-focused service</div>
+
+    <br>
+    <a href="#contact" class="btn btn-primary">WORK WITH US</a>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-heading">
+    <div class="eyebrow">Our Portfolio</div>
+    <h2>Beautiful Spaces. Beautiful Results.</h2>
+    <p>Explore the inspiration behind professional painting and beautiful interiors.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Modern interior">
+    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Modern home">
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Living room">
+    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80" alt="Home design">
+    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Interior design">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Beautiful house">
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <div class="eyebrow">Our Process</div>
+    <h2>Simple From Start to Finish</h2>
+    <p>We make getting your painting project started easy.</p>
+  </div>
+
+  <div class="process-grid">
+    <div>
+      <div class="process-number">01</div>
+      <h3>Request a Quote</h3>
+      <p>Tell us about your project and what you want to achieve.</p>
+    </div>
+    <div>
+      <div class="process-number">02</div>
+      <h3>Plan Your Project</h3>
+      <p>Discuss the details, colours and project requirements.</p>
+    </div>
+    <div>
+      <div class="process-number">03</div>
+      <h3>Transform Your Space</h3>
+      <p>Bring your vision to life with professional painting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-heading">
+    <div class="eyebrow">Customer Experience</div>
+    <h2>What Our Customers Say</h2>
+    <p>We believe great service starts with great communication.</p>
+  </div>
+
+  <div class="review-grid">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>"Al Sayed did an incredible job painting our home in Grande Prairie. The team was professional, meticulous, and the results exceeded our expectations. Highly recommend!"</p>
+      <h4>— Satisfied Homeowner</h4>
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>"Professional service and beautiful results. A fresh, clean look can make such a difference in a space."</p>
+      <h4>— Customer Review</h4>
+    </div>
+  </div>
+  <p style="text-align:center;color:#777;font-size:11px;margin-top:20px;">
+    Replace sample testimonials with verified customer reviews before publishing.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <div class="eyebrow">Let's Get Started</div>
+      <h2>Ready To Transform Your Space?</h2>
+      <p>Tell us about your next painting project.
+      Contact us today to discuss your requirements.</p>
+
+      <p>📍 Grande Prairie, Alberta, Canada</p>
+      <p>📞 <a href="tel:+17803800688">780-380-0688</a></p>
+      <p>✉️ <a href="mailto:mohammed82sayed@gmail.com">mohammed82sayed@gmail.com</a></p>
+
+      <p>Monday – Friday: 9 AM – 5 PM</p>
+      <p>Saturday: By appointment</p>
+      <p>Sunday: Closed</p>
+    </div>
+
+    <form class="contact-form"
+      action="https://formsubmit.co/mohammed82sayed@gmail.com"
+      method="POST">
+
+      <h3>Request Your Free Quote</h3>
+
+      <input type="hidden" name="_subject" value="New Al Sayed Painting Quote Request">
+      <input type="hidden" name="_captcha" value="true">
+
+      <input type="text" name="name" placeholder="Your Full Name" required>
+
+      <input type="email" name="email" placeholder="Your Email Address" required>
+
+      <input type="tel" name="phone" placeholder="Your Phone Number">
+
+      <select name="service" required>
+        <option value="">Select a Service</option>
+        <option>Residential Interior Painting</option>
+        <option>Residential Exterior Painting</option>
+        <option>Commercial Interior Painting</option>
+        <option>Commercial Exterior Painting</option>
+        <option>Other</option>
+      </select>
+
+      <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+
+      <button type="submit">SEND MY QUOTE REQUEST →</button>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo" style="color:white;margin-bottom:15px;">AL SAYED<span>.</span></div>
+  <p>Professional Painting Services | Grande Prairie, Alberta</p>
+  <p style="margin-top:15px;">© <span id="year"></span> Al Sayed Painting. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
